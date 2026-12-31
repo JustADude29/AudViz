@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { useClerk } from '@clerk/clerk-react'
+// import type { useClerk } from '@clerk/clerk-react'
+
+type useClerk = () => { openUserProfile: (opts: any) => void }
 
 import { PlanPage } from './PlanPage'
 import { PlanTabIcon } from './PlanTabIcon'

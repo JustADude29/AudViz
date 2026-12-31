@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { SignInButton, UserButton, useUser } from '@clerk/clerk-react'
+// import { SignInButton, UserButton, useUser } from '@clerk/clerk-react'
 import './TopBar.css'
 
 import { PROFILE_PAGES } from '../settings/profilePages'
@@ -8,6 +8,11 @@ import { PROFILE_PAGES } from '../settings/profilePages'
 const TRIGGER_Y_PX = 100
 const HIDE_AFTER_Y_PX = 120
 const TRIGGER_X_FROM_RIGHT_PX = 200
+
+// Mock Clerk for local development
+const SignInButton = () => null
+const UserButton = () => null
+const useUser = () => ({ isSignedIn: false, isLoaded: true })
 
 export const TopBar = (): React.ReactElement => {
   const { isSignedIn, isLoaded } = useUser()

@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
 import classNames from 'classnames'
-import { useAuth } from '@clerk/clerk-react'
+// import { useAuth } from '@clerk/clerk-react'
 import './PlanPage.css'
+
+const useAuth = () => ({ getToken: async () => null })
 
 import {
   BillingStatus,

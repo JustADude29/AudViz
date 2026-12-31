@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useReducer } from 'react'
-import { useClerk, useUser } from '@clerk/clerk-react'
+// import { useClerk, useUser } from '@clerk/clerk-react'
+
+const useUser = () => ({ isSignedIn: false, isLoaded: true, user: undefined })
+const useClerk = () => ({ signOut: async () => {}, openSignIn: () => {}, openSignUp: () => {} })
 
 import { CONTROLS_MODE_OPTIONS, type ControlsMode } from '../../config/mobileControls.config'
 import { useConfigContext } from '../config/context/ConfigProvider'

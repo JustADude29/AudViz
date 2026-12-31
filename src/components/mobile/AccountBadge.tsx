@@ -1,5 +1,7 @@
 import React from 'react'
-import { useUser } from '@clerk/clerk-react'
+// import { useUser } from '@clerk/clerk-react'
+
+const useUser = () => ({ isSignedIn: false, user: undefined })
 
 import { PersonIcon } from './EffectIcons'
 import { openAccount } from './menuBus'

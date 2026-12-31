@@ -1,6 +1,8 @@
 import React, { useCallback, useState } from 'react'
-import { useUser } from '@clerk/clerk-react'
+// import { useUser } from '@clerk/clerk-react'
 import './UserSettingsPage.css'
+
+const useUser = () => ({ user: undefined })
 
 import { connectConfigActions } from '../config/context/ConfigProvider'
 import { ConfigSlider } from '../config/ConfigSlider'

@@ -6,7 +6,6 @@ import { peopleRegions, type RegionsHold } from '../../../visualization/person-m
 import { peopleSourceKind, usesPeopleMask } from '../../../visualization/layers/plan'
 import { layerUndoStore } from './layerUndoStore'
 import axios from 'axios'
-import { useAuth, useUser } from '@clerk/clerk-react'
 
 import { toStoredConfig } from '../../../config/storedConfig'
 import { logoHeading, userHeading } from '../../../config/heading'
@@ -32,7 +31,7 @@ import { isCurrent, readCachedPresetBody, writeCachedPresetBody } from '../../..
 import { toLabel } from '../../../utils/presetLabel'
 import { PRESET_LINK_PARAM, parsePresetLink, resolvePresetLink } from '../../../utils/presetLink'
 import { FocusPoint, loadZoomFocus } from '../../../utils/zoomFocus'
-import { persistClerkPhotoAsLogo } from '../../../utils/clerkPhotoLogo'
+// import { persistClerkPhotoAsLogo } from '../../../utils/clerkPhotoLogo'
 import { readGuestQuality, writeGuestQuality } from '../../../utils/guestQuality'
 import {
   resolveUserParticle,
@@ -268,10 +267,13 @@ export const connectConfigActions = <P extends Partial<ConfigContextValue>>(Wrap
   }
 
 export const ConfigProvider = ({ children }: { children: React.ReactNode }): React.ReactElement => {
-  const { getToken } = useAuth()
-  const { isSignedIn, isLoaded, user } = useUser()
+  // Mock auth for local development without Clerk
+  const getToken = async () => null
+  const isSignedIn = false
+  const isLoaded = true
+  const user = undefined
   // Who the preset and pack lists belong to; null is signed out. Only meaningful once Clerk has loaded.
-  const viewerId = isSignedIn ? (user?.id ?? null) : null
+  const viewerId = null
 
   // configDefaults is the default look (every layer on), so the first frame needs nothing from the API.
   const [config, setConfig] = useState<AppConfig>(() => {
@@ -631,7 +633,7 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }): Rea
     const sync = async (): Promise<void> => {
       const token = await getToken()
       if (!token) return
-      const url = await persistClerkPhotoAsLogo(user.imageUrl, token)
+      const url = null // await persistClerkPhotoAsLogo(user.imageUrl, token)
       if (url) updateUserSettings({ logoParticle: url })
     }
     void sync()
